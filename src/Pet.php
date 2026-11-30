@@ -57,6 +57,7 @@ class Pet extends AbstractModel
             $pet->care_total = 0;
             $pet->milestone = 0;
             $pet->born_at = Carbon::now();
+
             try {
                 $pet->save();
             } catch (\Illuminate\Database\QueryException) {

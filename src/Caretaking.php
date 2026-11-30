@@ -47,6 +47,7 @@ class Caretaking
             if (Care::query()->where('user_id', $actor->id)->where('day', $day)->where('kind', $kind)->exists()) {
                 return ['done' => false, 'evolved' => null];
             }
+
             throw $e;
         }
 
