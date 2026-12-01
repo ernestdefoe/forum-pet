@@ -14,8 +14,8 @@ class Holiday
 {
     public const HATS = ['santa', 'witch', 'tophat', 'party', 'beanie', 'leprechaun', 'bunny'];
 
-    private const SCHEDULE = 'Ernestdefoe\\Festoon\\Look\\Schedule';
-    private const CONFIG = 'Ernestdefoe\\Festoon\\Config';
+    private const SCHEDULE = 'ErnestDefoe\\Festoon\\Look\\Schedule';
+    private const CONFIG = 'ErnestDefoe\\Festoon\\Config';
 
     public function __construct(private readonly Container $container, private readonly ExtensionManager $extensions)
     {

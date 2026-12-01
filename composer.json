@@ -34,6 +34,9 @@
         "php": "^8.3",
         "flarum/core": "^2.0"
     },
+    "conflict": {
+        "ernestdefoe/festoon": "<1.5.1"
+    },
     "autoload": {
         "psr-4": {
             "ErnestDefoe\\ForumPet\\": "src/"
