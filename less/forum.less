@@ -339,11 +339,17 @@ html:not(#x-hi) .PetCard-name {
   bottom: calc(14px + env(safe-area-inset-bottom, 0px));
   // Under the header, composer, dropdowns and modals.
   z-index: 990;
+  transition: bottom 0.15s ease, opacity 0.15s ease, visibility 0.15s;
 }
-// Something fixed already sits in the corner (a bottom tab bar, another
-// extension's button): Corner.tsx measures it and the pet stands on top.
-.PetCorner--lifted.PetCorner {
-  bottom: var(--pet-lift);
+// Something fixed sits in the corner (a bottom tab bar, a pinned bar, another
+// extension's button): Corner.tsx measures it, again on scroll and layout
+// changes, and sets the pet's bottom inline so it stands on top.
+// A cookie banner or alert over the corner: the pet steps away until it's gone,
+// so it never covers their buttons or takes their taps.
+.PetCorner--covered:not(.PetCorner--open) {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 .PetCorner-button {
   position: relative;
@@ -385,8 +391,8 @@ html:not(#x-hi) .PetCard-name {
   bottom: 72px;
   width: 290px;
   max-width: calc(100vw - 24px);
-  max-height: calc(100vh - 110px);
-  max-height: calc(100dvh - 110px);
+  max-height: calc(100vh - 96px - var(--pet-bottom, 14px));
+  max-height: calc(100dvh - 96px - var(--pet-bottom, 14px));
   overflow: auto;
   padding: 12px;
   border-radius: 18px;
